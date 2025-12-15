@@ -1,16 +1,62 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap w/ Vite</title>
-    <script type="module" src="./js/main.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Giới Thiệu về Việt Nam</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <div class="container py-4 px-3 mx-auto">
-        <h1>Hello, Bootstrap and Vite!</h1>
-        <button class="btn btn-primary">Primary button</button>
-    </div>
+
+    <header>
+        <h1>Chào mừng đến với Việt Nam</h1>
+        <nav>
+            <ul>
+                <li><a href="#gioithieu">Giới Thiệu</a></li>
+                <li><a href="#diadiem">Địa Điểm Du Lịch</a></li>
+                <li><a href="#thongtin">Thông Tin Khác</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="gioithieu">
+        <h2>Giới Thiệu về Việt Nam</h2>
+        <p>Việt Nam là một quốc gia nằm ở Đông Nam Á, nổi tiếng với lịch sử lâu dài, văn hóa phong phú, và thiên nhiên tuyệt đẹp.</p>
+        <img src="vietnam.jpg" alt="Việt Nam" width="100%">
+    </section>
+
+    <section id="diadiem">
+        <h2>Địa Điểm Du Lịch Nổi Tiếng</h2>
+        <div class="diadiem-container">
+            <div class="diadiem">
+                <h3>Hạ Long</h3>
+                <p>Vịnh Hạ Long là một trong những kỳ quan thiên nhiên của thế giới, nổi tiếng với cảnh quan hùng vĩ và các đảo đá vôi kỳ lạ.</p>
+            </div>
+            <div class="diadiem">
+                <h3>Hội An</h3>
+                <p>Hội An là một thành phố cổ với những con phố nhỏ đầy màu sắc, nổi bật với kiến trúc cổ và các lễ hội đặc sắc.</p>
+            </div>
+            <div class="diadiem">
+                <h3>Huế</h3>
+                <p>Huế là thành phố di sản với những di tích lịch sử, cung điện, và các công trình văn hóa mang đậm dấu ấn của triều đại Nguyễn.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="thongtin">
+        <h2>Thông Tin Khác</h2>
+        <p>Việt Nam có nền ẩm thực phong phú, với những món ăn nổi tiếng như phở, bún chả, và nem rán.</p>
+        <button id="thongtinkhac">Hiển Thị Thông Tin Về Văn Hóa</button>
+        <p id="vanchuong"></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Trang web giới thiệu Việt Nam. Tất cả các quyền được bảo vệ.</p>
+    </footer>
+
+    <!-- Thêm tệp counter.js để xử lý đếm số lần nhấn nút -->
+    <script src="counter.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
