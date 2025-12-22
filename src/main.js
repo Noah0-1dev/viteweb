@@ -1,5 +1,23 @@
-// JavaScript cho các tương tác trên trang web
-document.getElementById("thongtinkhac").addEventListener("click", function() {
-    const vanchuong = document.getElementById("vanchuong");
-    vanchuong.innerHTML = "Văn hóa Việt Nam rất đa dạng, với các truyền thống lâu đời, như Tết Nguyên Đán, các điệu múa dân gian và các lễ hội truyền thống.";
+// Dark mode toggle
+const darkModeBtn = document.getElementById('darkModeBtn');
+darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+});
+
+// Back to top button
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    if(window.scrollY > 300) {
+        backToTop.style.display = 'block';
+    } else {
+        backToTop.style.display = 'none';
+    }
+});
+backToTop.addEventListener('click', () => {
+    window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// Loading overlay
+window.addEventListener('load', () => {
+    document.getElementById('loading').style.display = 'none';
 });

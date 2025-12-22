@@ -3,60 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Giới Thiệu về Việt Nam</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Khám phá Việt Nam chi tiết nhất: Lịch sử, văn hóa, du lịch, ẩm thực, thống kê, ý kiến du khách, và nhiều hơn nữa.">
+    <meta name="keywords" content="Việt Nam, du lịch, ẩm thực, văn hóa, lịch sử, thống kê, bản đồ, video, gallery, Hạ Long, Hội An, Huế">
+    <meta name="author" content="Giới thiệu Việt Nam">
+    <meta name="robots" content="index, follow">
+    <title>Giới Thiệu Việt Nam - Hoàn Thiện Tuyệt Đối</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS riêng -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Chào mừng đến với Việt Nam</h1>
-        <nav>
-            <ul>
-                <li><a href="#gioithieu">Giới Thiệu</a></li>
-                <li><a href="#diadiem">Địa Điểm Du Lịch</a></li>
-                <li><a href="#thongtin">Thông Tin Khác</a></li>
+<!-- Loading Spinner -->
+<div id="loading" class="loading-overlay">
+    <div class="spinner-border text-danger" role="status">
+        <span class="visually-hidden">Đang tải...</span>
+    </div>
+</div>
+
+<!-- Dark Mode Toggle -->
+<div class="dark-mode-toggle p-2 position-fixed top-0 end-0 z-1000">
+    <button id="darkModeBtn" class="btn btn-outline-secondary btn-sm"><i class="fas fa-moon"></i> Chế độ tối</button>
+</div>
+
+<!-- Back to Top -->
+<button id="backToTop" class="btn btn-danger btn-floating"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger fixed-top shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#home"><i class="fas fa-flag"></i> Việt Nam 🇻🇳</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home"><i class="fas fa-home"></i> Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about"><i class="fas fa-info-circle"></i> Giới thiệu</a></li>
+                <li class="nav-item"><a class="nav-link" href="#history"><i class="fas fa-history"></i> Lịch sử</a></li>
+                <li class="nav-item"><a class="nav-link" href="#stats"><i class="fas fa-chart-bar"></i> Thống kê</a></li>
+                <li class="nav-item"><a class="nav-link" href="#places"><i class="fas fa-map-marker-alt"></i> Du lịch</a></li>
+                <li class="nav-item"><a class="nav-link" href="#food"><i class="fas fa-utensils"></i> Ẩm thực</a></li>
+                <li class="nav-item"><a class="nav-link" href="#gallery"><i class="fas fa-image"></i> Gallery</a></li>
             </ul>
-        </nav>
-    </header>
+        </div>
+    </div>
+</nav>
 
-    <section id="gioithieu">
-        <h2>Giới Thiệu về Việt Nam</h2>
-        <p>Việt Nam là một quốc gia nằm ở Đông Nam Á, nổi tiếng với lịch sử lâu dài, văn hóa phong phú, và thiên nhiên tuyệt đẹp.</p>
-        <img src="vietnam.jpg" alt="Việt Nam" width="100%">
-    </section>
-
-    <section id="diadiem">
-        <h2>Địa Điểm Du Lịch Nổi Tiếng</h2>
-        <div class="diadiem-container">
-            <div class="diadiem">
-                <h3>Hạ Long</h3>
-                <p>Vịnh Hạ Long là một trong những kỳ quan thiên nhiên của thế giới, nổi tiếng với cảnh quan hùng vĩ và các đảo đá vôi kỳ lạ.</p>
+<!-- Slider -->
+<section id="home" class="mt-5 pt-4">
+    <div id="carouselVN" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&h=600&fit=crop" class="d-block w-100 lazy" alt="Phong cảnh núi non Việt Nam" loading="lazy">
+                <div class="carousel-caption d-none d-md-block slide-in-top">
+                    <h1 class="text-warning fw-bold">Chào mừng đến Việt Nam</h1>
+                    <p class="fs-5">Đất nước với thiên nhiên hùng vĩ và văn hóa đa dạng.</p>
+                </div>
             </div>
-            <div class="diadiem">
-                <h3>Hội An</h3>
-                <p>Hội An là một thành phố cổ với những con phố nhỏ đầy màu sắc, nổi bật với kiến trúc cổ và các lễ hội đặc sắc.</p>
-            </div>
-            <div class="diadiem">
-                <h3>Huế</h3>
-                <p>Huế là thành phố di sản với những di tích lịch sử, cung điện, và các công trình văn hóa mang đậm dấu ấn của triều đại Nguyễn.</p>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?w=1200&h=600&fit=crop" class="d-block w-100 lazy" alt="Vịnh Hạ Long" loading="lazy">
+                <div class="carousel-caption d-none d-md-block slide-in-top">
+                    <h1 class="text-warning fw-bold">Vịnh Hạ Long</h1>
+                    <p class="fs-5">Kỳ quan thiên nhiên thế giới với 1.969 hòn đảo.</p>
+                </div>
             </div>
         </div>
-    </section>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselVN" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Trước</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselVN" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Tiếp</span>
+        </button>
+    </div>
+</section>
 
-    <section id="thongtin">
-        <h2>Thông Tin Khác</h2>
-        <p>Việt Nam có nền ẩm thực phong phú, với những món ăn nổi tiếng như phở, bún chả, và nem rán.</p>
-        <button id="thongtinkhac">Hiển Thị Thông Tin Về Văn Hóa</button>
-        <p id="vanchuong"></p>
-    </section>
+<!-- Giới thiệu -->
+<section id="about" class="container my-5 fade-in">
+    <h2 class="text-center mb-4 text-danger"><i class="fas fa-info-circle"></i> Giới Thiệu Việt Nam</h2>
+    <p class="fs-5 text-center">Việt Nam, quốc gia ở Đông Nam Á, có diện tích 331.212 km² và dân số 98 triệu người (2023). Nổi tiếng với bờ biển dài, núi non hùng vĩ, văn hóa đa dạng và ẩm thực phong phú.</p>
+</section>
 
-    <footer>
-        <p>&copy; 2025 Trang web giới thiệu Việt Nam. Tất cả các quyền được bảo vệ.</p>
-    </footer>
+<!-- Lịch sử -->
+<section id="history" class="bg-light py-5 fade-in">
+    <div class="container">
+        <h2 class="text-center mb-4 text-danger"><i class="fas fa-history"></i> Lịch Sử Việt Nam</h2>
+        <div class="timeline">
+            <div class="timeline-item slide-in-left">
+                <h5>Đời Hùng Vương</h5>
+                <p>Khởi nguồn dựng nước, truyền thuyết Lạc Long Quân – Âu Cơ.</p>
+            </div>
+            <div class="timeline-item slide-in-left">
+                <h5>Thời kỳ Pháp thuộc</h5>
+                <p>Giai đoạn từ cuối thế kỷ 19 đến đầu thế kỷ 20, Việt Nam chịu sự cai trị của Pháp.</p>
+            </div>
+            <div class="timeline-item slide-in-left">
+                <h5>Thời kỳ hiện đại</h5>
+                <p>Việt Nam thống nhất 1975, phát triển kinh tế, văn hóa và du lịch hiện đại.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <!-- Thêm tệp counter.js để xử lý đếm số lần nhấn nút -->
-    <script src="counter.js"></script>
-    <script src="main.js"></script>
+<!-- Thống kê -->
+<section id="stats" class="container py-5 fade-in">
+    <h2 class="text-center mb-4 text-danger"><i class="fas fa-chart-bar"></i> Thống Kê Việt Nam</h2>
+    <div class="row text-center">
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-warning text-white py-4 rounded shadow slide-in-left">
+                <i class="fas fa-users fa-2x"></i>
+                <h3>98M</h3>
+                <p>Dân số</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-danger text-white py-4 rounded shadow slide-in-left">
+                <i class="fas fa-globe-asia fa-2x"></i>
+                <h3>331k km²</h3>
+                <p>Diện tích</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-warning text-white py-4 rounded shadow slide-in-left">
+                <i class="fas fa-landmark fa-2x"></i>
+                <h3>63</h3>
+                <p>Tỉnh/Thành phố</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-danger text-white py-4 rounded shadow slide-in-left">
+                <i class="fas fa-heart fa-2x"></i>
+                <h3>100+</h3>
+                <p>Điểm du lịch nổi bật</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Du lịch -->
+<section id="places" class="bg-light py-5 fade-in">
+    <div class="container">
+        <h2 class="text-center mb-4 text-danger"><i class="fas fa-map-marker-alt"></i> Điểm Du Lịch</h2>
+        <div class="row mt-4">
+            <div class="col-md-4 slide-in-left">
+                <div class="card hover-zoom shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1596110601802-f08e7f17aee2?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="card-img-top lazy" alt="Hội An" loading="lazy">
+                    <div class="card-body">
+                        <h5>Hội An</h5>
+                        <p>Phố cổ nổi tiếng với đèn lồng và kiến trúc truyền thống.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 slide-in-left">
+                <div class="card hover-zoom shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1561414927-6a7aa5d7c50a?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="card-img-top lazy" alt="Huế" loading="lazy">
+                    <div class="card-body">
+                        <h5>Huế</h5>
+                        <p>Thành cổ, lăng tẩm và nét văn hóa cung đình độc đáo.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 slide-in-left">
+                <div class="card hover-zoom shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1581509304625-233a6817d168?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="card-img-top lazy" alt="Hạ Long" loading="lazy">
+                    <div class="card-body">
+                        <h5>Vịnh Hạ Long</h5>
+                        <p>Vịnh nổi tiếng với hàng nghìn hòn đảo đá vôi tuyệt đẹp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ẩm Thực -->
+<section id="food" class="container my-5 fade-in">
+    <h2 class="text-center mb-4 text-danger"><i class="fas fa-utensils"></i> Ẩm Thực Việt Nam</h2>
+    <div class="row mt-4">
+        <div class="col-md-4 slide-in-left">
+            <div class="card shadow-sm hover-zoom">
+                <img src="https://images.unsplash.com/photo-1604908177521-234f7f3a6d5a?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="card-img-top lazy" alt="Phở Việt Nam" loading="lazy">
+                <div class="card-body">
+                    <h5>Phở</h5>
+                    <p>Món phở truyền thống với nước dùng thanh, bánh phở mềm và thịt bò hoặc gà tươi ngon.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 slide-in-left">
+            <div class="card shadow-sm hover-zoom">
+                <img src="https://images.unsplash.com/photo-1589308078050-1b1d01a0e945?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="card-img-top lazy" alt="Bánh mì Việt Nam" loading="lazy">
+                <div class="card-body">
+                    <h5>Bánh Mì</h5>
+                    <p>Bánh mì giòn rụm với pate, thịt, rau sống và nước sốt đặc trưng.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 slide-in-left">
+            <div class="card shadow-sm hover-zoom">
+                <img src="https://images.unsplash.com/photo-1617196038376-8b3fc05d2aa2?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="card-img-top lazy" alt="Bún chả Việt Nam" loading="lazy">
+                <div class="card-body">
+                    <h5>Bún Chả</h5>
+                    <p>Món bún chả Hà Nội với chả nướng thơm ngon, bún tươi và nước chấm đặc trưng.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="bg-light py-5 fade-in">
+    <div class="container">
+        <h2 class="text-center mb-4 text-danger"><i class="fas fa-image"></i> Gallery</h2>
+        <div class="row g-3">
+            <div class="col-md-4 slide-in-left">
+                <img src="https://images.unsplash.com/photo-1596110601802-f08e7f17aee2?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="img-fluid rounded shadow hover-zoom lazy" alt="Ảnh 1" loading="lazy">
+            </div>
+            <div class="col-md-4 slide-in-left">
+                <img src="https://images.unsplash.com/photo-1561414927-6a7aa5d7c50a?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="img-fluid rounded shadow hover-zoom lazy" alt="Ảnh 2" loading="lazy">
+            </div>
+            <div class="col-md-4 slide-in-left">
+                <img src="https://images.unsplash.com/photo-1581509304625-233a6817d168?crop=entropy&cs=tinysrgb&fit=crop&h=250&w=400" class="img-fluid rounded shadow hover-zoom lazy" alt="Ảnh 3" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="js/main.js"></script>
 </body>
 </html>

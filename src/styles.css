@@ -1,78 +1,111 @@
-/* Cấu trúc cơ bản */
+:root {
+    --primary-color: #d32f2f; /* Đỏ */
+    --secondary-color: #fbc02d; /* Vàng */
+    --bg-light-color: #f9f9f9;
+    --text-color: #333;
+    --dark-bg: #121212;
+    --dark-text: #f5f5f5;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f4f4f4;
+    font-family: 'Roboto', sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--bg-light-color);
+    color: var(--text-color);
 }
 
-header {
-    background-color: #4CAF50;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
-
-header h1 {
-    margin: 0;
-}
-
-nav ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-nav ul li {
-    display: inline;
-    margin: 0 10px;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-}
-
-section {
-    padding: 20px;
-    margin: 20px;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-section h2 {
-    color: #333;
-}
-
-.diadiem-container {
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(255,255,255,0.9);
     display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
 }
 
-.diadiem {
-    background-color: #e2e2e2;
-    padding: 20px;
-    width: 30%;
-    margin: 10px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
+/* Back to top */
+#backToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+    z-index: 1000;
+    border-radius: 50%;
+    padding: 10px 15px;
 }
 
-footer {
-    text-align: center;
-    background-color: #4CAF50;
-    color: white;
-    padding: 10px;
-    position: absolute;
-    width: 100%;
-    bottom: 0;
+/* Dark mode */
+.dark-mode {
+    background-color: var(--dark-bg) !important;
+    color: var(--dark-text) !important;
+}
+.dark-mode .navbar {
+    background-color: #1f1f1f !important;
+}
+.dark-mode .card {
+    background-color: #1e1e1e !important;
+    color: var(--dark-text);
+}
+.dark-mode .stat-card {
+    opacity: 0.9;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-    .diadiem-container {
-        flex-direction: column;
+/* Fade-in animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s forwards;
+}
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide-in từ trái */
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: slideInLeft 1s forwards;
+}
+
+@keyframes slideInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide-in từ phải (nếu muốn) */
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    animation: slideInRight 1s forwards;
+}
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide-in từ trên */
+.slide-in-top {
+    opacity: 0;
+    transform: translateY(-50px);
+    animation: slideInTop 1s forwards;
+}
+
+@keyframes slideInTop {
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
